@@ -3,7 +3,8 @@ import { registerUser } from "../controller/User.controler.js"
 
 const router = express.Router()
 
-router.get("/register",registerUser);
+// router.get("/register",registerUser);
+
 router.post("/register",registerUser);
 
 

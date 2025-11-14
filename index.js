@@ -6,34 +6,35 @@ import db from "./utils/db.js";
 //import all routes
 import userRouters from "./router/user.routers.js"
 
-dotenv.config()
+dotenv.config();
 
-const app = express()
+const app = express();
 
 app.use(cors({
   origin:process.env.BASE_URL,   
-  credentials:true,
+  credentials: true,
   methods:["GET","POST","DELETE","OPTIONS"],
   allowedHeaders:['Content-Type','Authorization'], // case sensetive
-}))
+ })
+);
 
-app.use(express.json()) // for useing json data
-app.use(express.urlencoded({extended:true}))
+app.use(express.json()); // for useing json data
+app.use(express.urlencoded({extended:true}));
 
-const port = process.env.port ||3000;
+const port = process.env.PORT || 4000;
 
-app.get('/', (req, res) => {     // here app is web server
+app.get("/", (req, res) => {     // here app is web server
   res.send('Cohort on')
-})
+});
 
 app.get("/Ani",(req,res) => {
  res.send("Ani running"); //controler
-})
+});
 
 app.get("/SirJi",(req,res)=>{
   res.send("coding is on sir ji  with server")
 
-})
+});
 
 //console.log(process.env)
 
@@ -41,8 +42,8 @@ app.get("/SirJi",(req,res)=>{
 db();
 
 //user routes
-app.use("/api/v1/users",userRouters);
+app.use("/api/v1/users", userRouters);
 
-app.listen(process.env.PORT, () => {
+app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
-})
+});
