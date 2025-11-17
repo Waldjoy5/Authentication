@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import db from "./utils/db.js";
+import nodemailer from "nodemailer";
 
 //import all routes
 import userRouters from "./router/user.routers.js"
